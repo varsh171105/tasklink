@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@theme {
+  /* Two actors, two colors: cobalt is the agent acting, marigold is the person's turn. */
+  --color-fog: #edf0f4;
+  --color-paper: #ffffff;
+  --color-ink: #14213d;
+  --color-ink-soft: #4a5672;
+  --color-line: #d5dbe5;
+  --color-agent: #2f4bff;
+  --color-agent-deep: #1f36d6;
+  --color-agent-tint: #e4e8ff;
+  --color-you: #f2a81d;
+  --color-you-tint: #fdf1d8;
+  --color-you-ink: #6b4500;
+  --color-fern: #2e7d52;
+  --color-fern-tint: #e2f2e8;
+  --color-brick: #b93e2a;
+  --color-brick-tint: #f8e4e0;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, sans-serif;
+  --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html { background: var(--color-fog); color: var(--color-ink); }
+  body { font-family: var(--font-sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 3px solid var(--color-agent); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--color-you-tint); }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.025em;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@utility animate-rise { animation: rise 320ms cubic-bezier(.2,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
